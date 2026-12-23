@@ -1,0 +1,5 @@
+{
+    // El editor debe revisar con el mismo TypeScript que compila: el que trae VS Code es más nuevo y marca errores que no lo son
+    "js/ts.tsdk.path": "node_modules/typescript/lib",
+    "js/ts.tsdk.promptToUseWorkspaceVersion": true
+}

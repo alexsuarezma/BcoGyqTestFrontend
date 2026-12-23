@@ -11,10 +11,12 @@
     "moduleResolution": "node",
     "outDir": "../dist/out-tsc",
     "sourceMap": true,
+    "strict": false,
     "target": "es2015",
     "typeRoots": [
       "../node_modules/@types"
     ],
+    "types": [ "node", "jasmine" ],
     "baseUrl": ".",
     "paths": {
       "@abp/*": [ "../node_modules/abp-ng2-module/dist/src/*" ],
@@ -24,14 +26,6 @@
       "@angular/*": ["../node_modules/@angular/*"],
     }
   },
-  "files": [
-    "main.ts",
-    "polyfills.ts"
-  ],
-  "include": [
-    "src/**/*.d.ts",
-    "typings.d.ts"
-  ],
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": true,
     "strictTemplates": true,
