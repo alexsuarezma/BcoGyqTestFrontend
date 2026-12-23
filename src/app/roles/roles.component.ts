@@ -75,15 +75,10 @@ export class RolesComponent extends PagedListingComponentBase<RoleDto> {
       undefined,
       (result: boolean) => {
         if (result) {
-          this._rolesService
-            .delete(role.id)
-            .pipe(
-              finalize(() => {
-                abp.notify.success(this.l('SuccessfullyDeleted'));
-                this.refresh();
-              })
-            )
-            .subscribe(() => {});
+          this._rolesService.delete(role.id).subscribe(() => {
+            abp.notify.success(this.l('SuccessfullyDeleted'));
+            this.refresh();
+          });
         }
       }
     );

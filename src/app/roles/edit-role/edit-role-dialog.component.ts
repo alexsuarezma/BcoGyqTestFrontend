@@ -125,6 +125,7 @@ export class EditRoleDialogComponent extends AppComponentBase
       },
       () => {
         this.saving = false;
+        this.cd.markForCheck();
       }
     );
   }

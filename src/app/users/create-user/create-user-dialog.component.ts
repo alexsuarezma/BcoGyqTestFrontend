@@ -140,6 +140,7 @@ export class CreateUserDialogComponent extends AppComponentBase
       },
       () => {
         this.saving = false;
+        this.cd.markForCheck();
       }
     );
   }

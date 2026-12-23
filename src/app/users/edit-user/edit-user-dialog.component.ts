@@ -131,6 +131,7 @@ export class EditUserDialogComponent extends AppComponentBase
       },
       () => {
         this.saving = false;
+        this.cd.markForCheck();
       }
     );
   }

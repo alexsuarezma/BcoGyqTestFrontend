@@ -1,4 +1,4 @@
-import { Component, OnInit, Injector } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, Injector } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppComponentBase } from '@shared/app-component-base';
 import { LocalizePipe } from '@shared/pipes/localize.pipe';
@@ -34,7 +34,8 @@ export class ResetPasswordDialogComponent extends AppComponentBase
   constructor(
     injector: Injector,
     private _userService: UserServiceProxy,
-    public bsModalRef: BsModalRef
+    public bsModalRef: BsModalRef,
+    private cd: ChangeDetectorRef
   ) {
     super(injector);
   }
@@ -57,6 +58,7 @@ export class ResetPasswordDialogComponent extends AppComponentBase
       },
       () => {
         this.isLoading = false;
+        this.cd.markForCheck();
       }
     );
   }
