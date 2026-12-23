@@ -1,0 +1,30 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+  <span class="text-gray-700 ds-summary">{{ summary() }}</span>
+  @if (totalPages() > 1) {
+    <nav [attr.aria-label]="i18n.l('Pagination')">
+      <ul class="pagination flex-wrap m-0">
+        <li class="page-item">
+          <button type="button" class="page-link ds-previous" [disabled]="current() === 1" (click)="go(current() - 1)">
+            {{ i18n.l('Previous') }}
+          </button>
+        </li>
+        @for (item of items(); track $index) {
+          <li class="page-item" [class.active]="item === current()">
+            @if (item === null) {
+              <span class="page-link">…</span>
+            } @else {
+              <button type="button" class="page-link ds-page" [attr.aria-current]="item === current() ? 'page' : null" (click)="go(item)">
+                {{ item }}
+              </button>
+            }
+          </li>
+        }
+        <li class="page-item">
+          <button type="button" class="page-link ds-next" [disabled]="current() === totalPages()" (click)="go(current() + 1)">
+            {{ i18n.l('Next') }}
+          </button>
+        </li>
+      </ul>
+    </nav>
+  }
+</div>

@@ -1,0 +1,5 @@
+<label class="form-label fw-semibold fs-6" [attr.for]="forId()">{{ labelText() }}</label>
+<ng-content></ng-content>
+@if (errorMessage()) {
+  <div class="ds-text-danger fs-7 fw-semibold mt-1" role="alert" [attr.id]="errorId()">{{ errorMessage() }}</div>
+}

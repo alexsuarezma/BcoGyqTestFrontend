@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.ds-lines {
+  min-width: 340px;
+}
+
+// Metronic quita el padding de los extremos; dentro de una tarjeta hace falta
+.ds-lines tr > :first-child {
+  padding-left: 1.25rem;
+}
+
+.ds-lines tr > :last-child {
+  padding-right: 1.25rem;
+}

@@ -1,0 +1,26 @@
+// Colores accesibles (contraste AA) de las fichas de pantallas. Se definen sólo aquí.
+:root {
+  --ds-success-text: #0b6b3c;
+  --ds-success-bg: #e8fff3;
+  --ds-warning-text: #7a4f00;
+  --ds-warning-bg: #fff4cc;
+  --ds-danger-text: #b8173f;
+  --ds-danger-bg: #fff0f3;
+}
+
+.ds-text-success {
+  color: var(--ds-success-text);
+}
+
+.ds-text-danger {
+  color: var(--ds-danger-text);
+}
+
+// Avisos de DsNotifyService
+.swal2-popup.swal2-toast.ds-toast-error {
+  border: 1px solid var(--ds-danger-text);
+
+  .swal2-title {
+    color: var(--ds-danger-text);
+  }
+}

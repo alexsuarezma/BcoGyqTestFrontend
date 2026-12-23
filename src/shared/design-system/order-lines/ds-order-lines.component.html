@@ -1,0 +1,24 @@
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-row-bordered align-middle gx-3 gy-4 m-0 ds-lines">
+      <thead>
+        <tr class="fw-semibold fs-6 text-gray-700">
+          <th scope="col">{{ i18n.l('Product') }}</th>
+          <th scope="col" class="text-end">{{ i18n.l('Quantity') }}</th>
+          <th scope="col" class="text-end">{{ i18n.l('Price') }}</th>
+          <th scope="col" class="text-end">{{ i18n.l('Subtotal') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (line of lines(); track line.productId) {
+          <tr>
+            <th scope="row" class="fw-semibold">{{ line.name }}</th>
+            <td class="text-end">{{ line.quantity }}</td>
+            <td class="text-end">{{ line.unitPrice | dsMoney }}</td>
+            <td class="text-end">{{ line.subtotal | dsMoney }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

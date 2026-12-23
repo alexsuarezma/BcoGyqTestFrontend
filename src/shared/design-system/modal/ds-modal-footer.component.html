@@ -1,0 +1,11 @@
+<div class="modal-footer border-0 pt-0 gap-2">
+  <button type="button" class="btn btn-active-light h-45px m-0 text-gray-700" [disabled]="saving()" (click)="cancelled.emit()">
+    {{ i18n.l('Cancel') }}
+  </button>
+  <button type="submit" class="btn btn-primary h-45px m-0" [disabled]="saving()">
+    @if (saving()) {
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+    }
+    {{ i18n.l(saveKey()) }}
+  </button>
+</div>

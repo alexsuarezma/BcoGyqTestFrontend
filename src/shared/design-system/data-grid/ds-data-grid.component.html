@@ -1,0 +1,72 @@
+@if (error() && !loading()) {
+  <div class="card">
+    <ds-empty-state [alert]="true" [title]="errorTitle() || i18n.l('ErrorLoadingData')">
+      <button type="button" class="btn btn-primary ds-retry" (click)="retry.emit()">{{ i18n.l('Retry') }}</button>
+    </ds-empty-state>
+  </div>
+} @else if (!loading() && rows().length === 0) {
+  <div class="card">
+    <ds-empty-state [title]="emptyTitle() || i18n.l('NoRecordsFound')"></ds-empty-state>
+  </div>
+} @else {
+  <div class="card">
+    <div class="table-responsive" [class.opacity-50]="loading() && !showSkeleton()">
+      <table class="table table-row-bordered align-middle gx-5 gy-4 m-0 ds-table" [attr.aria-busy]="loading()">
+        <thead>
+          <tr class="fw-semibold fs-6 text-gray-700">
+            @for (column of columns(); track column.field) {
+              <th scope="col" [class.text-end]="column.align === 'end'">{{ i18n.l(column.header) }}</th>
+            }
+            @if (actions()) {
+              <th scope="col" class="text-end">
+                <span class="visually-hidden">{{ i18n.l('Actions') }}</span>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @if (showSkeleton()) {
+            @for (n of [1, 2, 3, 4, 5]; track n) {
+              <tr class="ds-skeleton" aria-hidden="true">
+                <td [attr.colspan]="columns().length + (actions() ? 1 : 0)">
+                  <span class="placeholder-glow"><span class="placeholder col-12 rounded"></span></span>
+                </td>
+              </tr>
+            }
+          } @else {
+            @for (row of rows(); track row) {
+              <tr>
+                @for (column of columns(); track column.field; let first = $first) {
+                  @if (first) {
+                    <th scope="row" class="fw-semibold">
+                      @if (cellMap().get(column.field); as template) {
+                        <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: row }"></ng-container>
+                      } @else {
+                        {{ value(row, column.field) }}
+                      }
+                    </th>
+                  } @else {
+                    <td [class.text-end]="column.align === 'end'">
+                      @if (cellMap().get(column.field); as template) {
+                        <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: row }"></ng-container>
+                      } @else {
+                        {{ value(row, column.field) }}
+                      }
+                    </td>
+                  }
+                }
+                @if (actions(); as actionsTemplate) {
+                  <td class="text-end text-nowrap">
+                    <ng-container [ngTemplateOutlet]="actionsTemplate.template" [ngTemplateOutletContext]="{ $implicit: row }"></ng-container>
+                  </td>
+                }
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <ds-pagination class="mt-6" [page]="page()" [pageSize]="pageSize()" [total]="total()" [summaryKey]="summaryKey()"
+    (pageChange)="pageChange.emit($event)"></ds-pagination>
+}

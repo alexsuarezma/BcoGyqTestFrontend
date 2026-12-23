@@ -1,0 +1,12 @@
+.ds-stepper--invalid {
+  border-color: var(--ds-danger-text) !important;
+}
+
+.ds-stepper__value {
+  min-width: 32px;
+}
+
+.btn-icon {
+  width: 44px;
+  height: 44px;
+}

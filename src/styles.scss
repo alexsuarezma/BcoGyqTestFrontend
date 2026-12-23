@@ -2,6 +2,9 @@
 @import "./assets/sass/style.scss";
 @import "./assets/sass/plugins.app.scss";
 
+// Colores accesibles y estilos globales del design system
+@import "./shared/design-system/styles/tokens";
+
 // Íconos Keenicons (ki-duotone / ki-outline / ki-solid)
 @import "./assets/plugins/keenicons/duotone/style.css";
 @import "./assets/plugins/keenicons/outline/style.css";

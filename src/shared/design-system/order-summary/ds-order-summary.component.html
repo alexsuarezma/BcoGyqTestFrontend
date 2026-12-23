@@ -1,0 +1,19 @@
+<div class="d-flex flex-column gap-4">
+  <h2 class="fs-4 fw-bold m-0">{{ i18n.l('Summary') }}</h2>
+  <div class="d-flex justify-content-between gap-4">
+    <span class="text-gray-700">{{ i18n.l('Subtotal') }}</span>
+    <span class="fw-semibold">{{ subtotal() | dsMoney }}</span>
+  </div>
+  @if (discount() > 0) {
+    <div class="d-flex justify-content-between gap-4 ds-text-success ds-discount">
+      <span>{{ discountLabel() }}</span>
+      <span class="fw-semibold">−{{ discount() | dsMoney }}</span>
+    </div>
+  } @else {
+    <p class="text-gray-700 fs-7 m-0">{{ i18n.l('DiscountHint') }}</p>
+  }
+  <div class="d-flex align-items-baseline justify-content-between gap-4 border-top pt-4">
+    <span class="fw-bold">{{ i18n.l('Total') }}</span>
+    <span class="fs-2 fw-bold">{{ total() | dsMoney }}</span>
+  </div>
+</div>

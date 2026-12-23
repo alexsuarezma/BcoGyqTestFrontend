@@ -1,0 +1,7 @@
+<section class="d-flex flex-column align-items-center text-center gap-3 py-20 px-6" [attr.role]="alert() ? 'alert' : null">
+  <h2 class="fw-bold fs-3 text-gray-900 m-0">{{ title() }}</h2>
+  @if (message()) {
+    <p class="text-gray-700 m-0 ds-empty-state__message">{{ message() }}</p>
+  }
+  <ng-content></ng-content>
+</section>

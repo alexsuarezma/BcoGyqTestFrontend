@@ -1,0 +1,7 @@
+<div class="d-inline-flex align-items-center border rounded ds-stepper" [class.ds-stepper--invalid]="invalid()">
+  <button type="button" class="btn btn-icon fs-2 ds-decrease" [disabled]="disabled() || value() <= min()"
+    [attr.aria-label]="i18n.l('DecreaseQuantity', itemName())" (click)="decrease()">−</button>
+  <span class="fw-semibold text-center ds-stepper__value" aria-live="polite">{{ value() }}</span>
+  <button type="button" class="btn btn-icon fs-2 ds-increase" [disabled]="disabled()"
+    [attr.aria-label]="i18n.l('IncreaseQuantity', itemName())" (click)="increase()">+</button>
+</div>

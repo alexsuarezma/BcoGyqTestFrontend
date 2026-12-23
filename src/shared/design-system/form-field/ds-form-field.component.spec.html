@@ -1,0 +1,9 @@
+<ds-form-field label="Code" forId="code" [control]="code">
+  <ds-input inputId="code" [formControl]="code"></ds-input>
+</ds-form-field>
+<ds-form-field label="Price" forId="price" [control]="price" [messages]="{ min: 'PriceMustBePositive' }">
+  <ds-input inputId="price" type="number" [formControl]="price"></ds-input>
+</ds-form-field>
+<ds-form-field label="Category" forId="category" [control]="category">
+  <ds-select inputId="category" [options]="categories" [formControl]="category"></ds-select>
+</ds-form-field>
