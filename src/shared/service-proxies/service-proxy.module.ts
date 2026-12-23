@@ -6,8 +6,7 @@ import * as ApiServiceProxies from './service-proxies';
     providers: [
         ApiServiceProxies.RoleServiceProxy,
         ApiServiceProxies.SessionServiceProxy,
-        ApiServiceProxies.UserServiceProxy,
-        ApiServiceProxies.ConfigurationServiceProxy
+        ApiServiceProxies.UserServiceProxy
     ]
 })
 export class ServiceProxyModule { }
