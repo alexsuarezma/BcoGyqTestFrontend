@@ -4,14 +4,10 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
 import { ModalModule } from 'ngx-bootstrap/modal';
-import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
-import { CollapseModule } from 'ngx-bootstrap/collapse';
-import { TabsModule } from 'ngx-bootstrap/tabs';
 
 import { AbpHttpInterceptor } from 'abp-ng2-module';
 import { AuthInterceptor } from '@shared/auth/auth.interceptor';
 
-import { SharedModule } from '@shared/shared.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import { RootRoutingModule } from './root-routing.module';
 import { AppConsts } from '@shared/AppConsts';
@@ -34,11 +30,7 @@ export function getCurrentLanguage(): string {
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
-    SharedModule.forRoot(),
     ModalModule.forRoot(),
-    BsDropdownModule.forRoot(),
-    CollapseModule.forRoot(),
-    TabsModule.forRoot(),
     ServiceProxyModule,
     RootRoutingModule,
   ],

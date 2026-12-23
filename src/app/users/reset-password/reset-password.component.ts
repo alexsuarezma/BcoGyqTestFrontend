@@ -1,5 +1,10 @@
 import { Component, OnInit, Injector } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { AppComponentBase } from '@shared/app-component-base';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
+import { AbpModalHeaderComponent } from '@shared/components/modal/abp-modal-header.component';
+import { AbpModalFooterComponent } from '@shared/components/modal/abp-modal-footer.component';
+import { AbpValidationSummaryComponent } from '@shared/components/validation/abp-validation.summary.component';
 import {
   UserServiceProxy,
   ResetPasswordDto
@@ -10,6 +15,14 @@ import { generatePassword } from '@shared/helpers/user-validation';
 
 @Component({
   selector: 'app-reset-password',
+  standalone: true,
+  imports: [
+    FormsModule,
+    LocalizePipe,
+    AbpModalHeaderComponent,
+    AbpModalFooterComponent,
+    AbpValidationSummaryComponent
+  ],
   templateUrl: './reset-password.component.html'
 })
 export class ResetPasswordDialogComponent extends AppComponentBase

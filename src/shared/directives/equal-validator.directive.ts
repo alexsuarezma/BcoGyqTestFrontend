@@ -5,6 +5,7 @@ import { Validator, AbstractControl, NG_VALIDATORS } from '@angular/forms';
   selector:
     // tslint:disable-next-line:directive-selector
     '[validateEqual][formControlName],[validateEqual][formControl],[validateEqual][ngModel]',
+  standalone: true,
   providers: [
     {
       provide: NG_VALIDATORS,

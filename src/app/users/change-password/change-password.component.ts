@@ -1,9 +1,13 @@
 import { ChangeDetectorRef, Component, Injector, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs/operators';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/app-component-base';
-import { SharedModule } from '@shared/shared.module';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
+import { AbpValidationSummaryComponent } from '@shared/components/validation/abp-validation.summary.component';
+import { EqualValidator } from '@shared/directives/equal-validator.directive';
+import { PasswordRequirementsComponent } from '@shared/components/password-requirements/password-requirements.component';
 import {
   ChangePasswordDto,
   UserServiceProxy
@@ -13,7 +17,13 @@ import { PASSWORD_MAX_LENGTH, PASSWORD_PATTERN } from '@shared/helpers/user-vali
 
 @Component({
   standalone: true,
-  imports: [SharedModule],
+  imports: [
+    FormsModule,
+    LocalizePipe,
+    AbpValidationSummaryComponent,
+    EqualValidator,
+    PasswordRequirementsComponent
+  ],
   templateUrl: './change-password.component.html',
   animations: [appModuleAnimation()]
 })

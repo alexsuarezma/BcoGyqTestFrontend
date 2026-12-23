@@ -12,6 +12,7 @@ import { AbpValidationError } from './abp-validation.api';
 
 @Component({
   selector: 'abp-validation-summary',
+  standalone: true,
   templateUrl: './abp-validation.summary.component.html'
 })
 export class AbpValidationSummaryComponent extends AppComponentBase implements OnInit {

@@ -8,7 +8,7 @@ import {
     UserLoginInfoDto
 } from '@shared/service-proxies/service-proxies';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AppSessionService {
 
     private _user: UserLoginInfoDto;

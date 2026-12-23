@@ -1,7 +1,12 @@
 import { Component, Injector, ChangeDetectorRef } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { NgxPaginationModule } from 'ngx-pagination';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
+import { BusyDirective } from '@shared/directives/busy.directive';
+import { AbpPaginationControlsComponent } from '@shared/components/pagination/abp-pagination-controls.component';
 import {
   PagedListingComponentBase,
   PagedRequestDto
@@ -19,6 +24,14 @@ class PagedRolesRequestDto extends PagedRequestDto {
 }
 
 @Component({
+  standalone: true,
+  imports: [
+    FormsModule,
+    NgxPaginationModule,
+    LocalizePipe,
+    BusyDirective,
+    AbpPaginationControlsComponent
+  ],
   templateUrl: './roles.component.html',
   animations: [appModuleAnimation()]
 })

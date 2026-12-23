@@ -6,9 +6,17 @@ import {
   Output,
   ChangeDetectorRef
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { BsModalRef } from 'ngx-bootstrap/modal';
+import { TabsModule } from 'ngx-bootstrap/tabs';
 import { forEach as _forEach, map as _map } from 'lodash-es';
 import { AppComponentBase } from '@shared/app-component-base';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
+import { AbpModalHeaderComponent } from '@shared/components/modal/abp-modal-header.component';
+import { AbpModalFooterComponent } from '@shared/components/modal/abp-modal-footer.component';
+import { AbpValidationSummaryComponent } from '@shared/components/validation/abp-validation.summary.component';
+import { EqualValidator } from '@shared/directives/equal-validator.directive';
+import { PasswordRequirementsComponent } from '@shared/components/password-requirements/password-requirements.component';
 import {
   UserServiceProxy,
   CreateUserDto,
@@ -24,6 +32,17 @@ import {
 } from '@shared/helpers/user-validation';
 
 @Component({
+  standalone: true,
+  imports: [
+    FormsModule,
+    TabsModule,
+    LocalizePipe,
+    AbpModalHeaderComponent,
+    AbpModalFooterComponent,
+    AbpValidationSummaryComponent,
+    EqualValidator,
+    PasswordRequirementsComponent
+  ],
   templateUrl: './create-user-dialog.component.html'
 })
 export class CreateUserDialogComponent extends AppComponentBase

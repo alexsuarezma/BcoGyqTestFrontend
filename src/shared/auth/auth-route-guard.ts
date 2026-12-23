@@ -4,7 +4,7 @@ import { PermissionCheckerService } from 'abp-ng2-module';
 import { AppSessionService } from '../session/app-session.service';
 import { HOME_PATH } from './home-path';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AppRouteGuard {
     constructor(
         private _permissionChecker: PermissionCheckerService,

@@ -6,9 +6,15 @@ import {
   Output,
   ChangeDetectorRef
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { BsModalRef } from 'ngx-bootstrap/modal';
+import { TabsModule } from 'ngx-bootstrap/tabs';
 import { forEach as _forEach, includes as _includes, map as _map } from 'lodash-es';
 import { AppComponentBase } from '@shared/app-component-base';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
+import { AbpModalHeaderComponent } from '@shared/components/modal/abp-modal-header.component';
+import { AbpModalFooterComponent } from '@shared/components/modal/abp-modal-footer.component';
+import { AbpValidationSummaryComponent } from '@shared/components/validation/abp-validation.summary.component';
 import {
   UserServiceProxy,
   UserDto,
@@ -18,6 +24,15 @@ import { AbpValidationError } from '@shared/components/validation/abp-validation
 import { USER_NAME_MAX_LENGTH, USER_NAME_MIN_LENGTH, USER_NAME_PATTERN } from '@shared/helpers/user-validation';
 
 @Component({
+  standalone: true,
+  imports: [
+    FormsModule,
+    TabsModule,
+    LocalizePipe,
+    AbpModalHeaderComponent,
+    AbpModalFooterComponent,
+    AbpValidationSummaryComponent
+  ],
   templateUrl: './edit-user-dialog.component.html'
 })
 export class EditUserDialogComponent extends AppComponentBase

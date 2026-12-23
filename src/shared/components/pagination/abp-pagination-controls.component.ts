@@ -1,7 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @Component({
   selector: 'abp-pagination-controls',
+  standalone: true,
+  imports: [NgxPaginationModule],
   templateUrl: './abp-pagination-controls.component.html'
 })
 export class AbpPaginationControlsComponent {

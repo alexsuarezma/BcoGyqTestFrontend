@@ -6,7 +6,7 @@ import { CartService } from '@app/modules/sales/cart/cart.service';
 import { DsLocalizer } from '@shared/design-system/core/ds-localizer';
 import { LayoutStoreService } from '@shared/layout/layout-store.service';
 import { AppSessionService } from '@shared/session/app-session.service';
-import { SharedModule } from '@shared/shared.module';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
 import { SidebarMenuComponent } from './sidebar-menu.component';
 
 describe('SidebarMenuComponent', () => {
@@ -15,7 +15,7 @@ describe('SidebarMenuComponent', () => {
   const render = async (permissions: string[]) => {
     TestBed.configureTestingModule({
       declarations: [SidebarMenuComponent],
-      imports: [SharedModule, RouterModule],
+      imports: [LocalizePipe, RouterModule],
       providers: [
         provideExperimentalZonelessChangeDetection(),
         provideRouter([]),

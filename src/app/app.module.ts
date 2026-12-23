@@ -1,16 +1,8 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ModalModule } from 'ngx-bootstrap/modal';
-import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
-import { CollapseModule } from 'ngx-bootstrap/collapse';
-import { TabsModule } from 'ngx-bootstrap/tabs';
-import { NgxPaginationModule } from 'ngx-pagination';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { SharedModule } from '@shared/shared.module';
 import { DsBrandMarkComponent } from '@shared/design-system/brand-mark/ds-brand-mark.component';
-import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
 // layout
 import { HeaderComponent } from './layout/header.component';
 import { FooterComponent } from './layout/footer.component';
@@ -28,18 +20,8 @@ import { SidebarMenuComponent } from './layout/sidebar-menu.component';
     ],
     imports: [
         AppRoutingModule,
-        CommonModule,
-        FormsModule,
-        ReactiveFormsModule,
-        ModalModule.forChild(),
-        BsDropdownModule,
-        CollapseModule,
-        TabsModule,
-        ServiceProxyModule,
-        NgxPaginationModule,
-        SharedModule,
-        DsBrandMarkComponent
-    ],
-    providers: []
+        DsBrandMarkComponent,
+        LocalizePipe
+    ]
 })
 export class AppModule {}

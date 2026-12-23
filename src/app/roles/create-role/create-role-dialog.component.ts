@@ -6,8 +6,13 @@ import {
   output,
   ChangeDetectorRef,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { AppComponentBase } from '@shared/app-component-base';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
+import { AbpModalHeaderComponent } from '@shared/components/modal/abp-modal-header.component';
+import { AbpModalFooterComponent } from '@shared/components/modal/abp-modal-footer.component';
+import { AbpValidationSummaryComponent } from '@shared/components/validation/abp-validation.summary.component';
 import {
   RoleServiceProxy,
   RoleDto,
@@ -18,6 +23,14 @@ import {
 import { forEach as _forEach, map as _map } from 'lodash-es';
 
 @Component({
+  standalone: true,
+  imports: [
+    FormsModule,
+    LocalizePipe,
+    AbpModalHeaderComponent,
+    AbpModalFooterComponent,
+    AbpValidationSummaryComponent
+  ],
   templateUrl: 'create-role-dialog.component.html'
 })
 export class CreateRoleDialogComponent extends AppComponentBase

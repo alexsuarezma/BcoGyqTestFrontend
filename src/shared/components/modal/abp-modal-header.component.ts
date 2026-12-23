@@ -10,6 +10,7 @@ import { AppComponentBase } from '@shared/app-component-base';
 
 @Component({
   selector: 'abp-modal-header',
+  standalone: true,
   templateUrl: './abp-modal-header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })

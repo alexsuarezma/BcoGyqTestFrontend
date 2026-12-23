@@ -18,12 +18,12 @@ import { SALES_ROUTES } from './modules/sales/sales.routes';
                     ...SALES_ROUTES,
                     {
                         path: 'users',
-                        loadChildren: () => import('./users/users.module').then((m) => m.UsersModule),
+                        loadComponent: () => import('./users/users.component').then((m) => m.UsersComponent),
                         data: { permission: 'Pages.Users' }
                     },
                     {
                         path: 'roles',
-                        loadChildren: () => import('./roles/roles.module').then((m) => m.RolesModule),
+                        loadComponent: () => import('./roles/roles.component').then((m) => m.RolesComponent),
                         data: { permission: 'Pages.Roles' }
                     },
                     {

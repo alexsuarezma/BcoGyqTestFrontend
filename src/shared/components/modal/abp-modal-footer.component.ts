@@ -10,6 +10,7 @@ import { AppComponentBase } from '@shared/app-component-base';
 
 @Component({
   selector: 'abp-modal-footer',
+  standalone: true,
   templateUrl: './abp-modal-footer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })

@@ -6,9 +6,14 @@ import {
   Output,
   ChangeDetectorRef,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { forEach as _forEach, includes as _includes, map as _map } from 'lodash-es';
 import { AppComponentBase } from '@shared/app-component-base';
+import { LocalizePipe } from '@shared/pipes/localize.pipe';
+import { AbpModalHeaderComponent } from '@shared/components/modal/abp-modal-header.component';
+import { AbpModalFooterComponent } from '@shared/components/modal/abp-modal-footer.component';
+import { AbpValidationSummaryComponent } from '@shared/components/validation/abp-validation.summary.component';
 import {
   RoleServiceProxy,
   GetRoleForEditOutput,
@@ -19,6 +24,14 @@ import {
 } from '@shared/service-proxies/service-proxies';
 
 @Component({
+  standalone: true,
+  imports: [
+    FormsModule,
+    LocalizePipe,
+    AbpModalHeaderComponent,
+    AbpModalFooterComponent,
+    AbpValidationSummaryComponent
+  ],
   templateUrl: 'edit-role-dialog.component.html'
 })
 export class EditRoleDialogComponent extends AppComponentBase
