@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import * as moment from 'moment-timezone';
 import { filter as _filter, merge as _merge } from 'lodash-es';
 import { AppConsts } from '@shared/AppConsts';
+import { BrowserLocation } from '@shared/auth/browser-location';
 import { AppSessionService } from '@shared/session/app-session.service';
 import { environment } from './environments/environment';
 
@@ -14,13 +15,16 @@ export class AppInitializer {
   constructor(
     private _injector: Injector,
     private _platformLocation: PlatformLocation,
-    private _httpClient: HttpClient
+    private _httpClient: HttpClient,
+    private _location: BrowserLocation
   ) { }
 
   init(): () => Promise<boolean> {
     return () => {
       abp.ui.setBusy();
-      return new Promise<boolean>((resolve, reject) => {
+      return new Promise<boolean>((resolve) => {
+        // La promesa queda pendiente: la aplicación no arranca a medias y la URL se conserva para el reintento.
+        const reject = () => this.showLoadError();
         AppConsts.appBaseHref = this.getBaseHref();
         const appBaseUrl = this.getDocumentOrigin() + AppConsts.appBaseHref;
         this.getApplicationConfig(appBaseUrl, () => {
@@ -46,15 +50,22 @@ export class AppInitializer {
                   resolve(result);
                 }
               },
-              (err) => {
-                abp.ui.clearBusy();
-                reject(err);
-              }
+              reject
             );
-          });
-        });
+          }, reject);
+        }, reject);
       });
     };
+  }
+
+  /** El aviso está en `index.html`: aquí aún no hay localización ni componentes. */
+  private showLoadError(): void {
+    abp.ui.clearBusy();
+    const notice = document.getElementById('app-load-error');
+    if (notice) {
+      notice.hidden = false;
+      notice.querySelector('button')?.addEventListener('click', () => this._location.reload());
+    }
   }
 
   private getBaseHref(): string {
@@ -111,7 +122,7 @@ export class AppInitializer {
     return abp.timing.localClockProvider;
   }
 
-  private getUserConfiguration(callback: () => void): void {
+  private getUserConfiguration(callback: () => void, onError: () => void): void {
     const cookieLangValue = abp.utils.getCookieValue(
       'Abp.Localization.CultureName'
     );
@@ -132,7 +143,7 @@ export class AppInitializer {
           headers: requestHeaders,
         }
       )
-      .subscribe((response) => {
+      .subscribe({ error: onError, next: (response) => {
         const result = response.result;
 
         _merge(abp, result);
@@ -148,18 +159,18 @@ export class AppInitializer {
         }
 
         callback();
-      });
+      } });
   }
 
-  private getApplicationConfig(appRootUrl: string, callback: () => void) {
+  private getApplicationConfig(appRootUrl: string, callback: () => void, onError: () => void) {
     this._httpClient
       .get<any>(`${appRootUrl}assets/${environment.appConfig}`)
-      .subscribe((response) => {
+      .subscribe({ error: onError, next: (response) => {
         AppConsts.appBaseUrl = response.appBaseUrl;
         AppConsts.remoteServiceBaseUrl = response.remoteServiceBaseUrl;
         AppConsts.localeMappings = response.localeMappings;
 
         callback();
-      });
+      } });
   }
 }

@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AppRouteGuard } from '@shared/auth/auth-route-guard';
 import { AppComponent } from './app.component';
+import { CATALOG_ROUTES } from './modules/catalog/catalog.routes';
+import { SALES_ROUTES } from './modules/sales/sales.routes';
 
 @NgModule({
     imports: [
@@ -11,10 +13,9 @@ import { AppComponent } from './app.component';
                 component: AppComponent,
                 canActivateChild: [AppRouteGuard],
                 children: [
-                    {
-                        path: 'home',
-                        loadChildren: () => import('./home/home.module').then((m) => m.HomeModule)
-                    },
+                    { path: '', pathMatch: 'full', redirectTo: 'products' },
+                    ...CATALOG_ROUTES,
+                    ...SALES_ROUTES,
                     {
                         path: 'users',
                         loadChildren: () => import('./users/users.module').then((m) => m.UsersModule),
@@ -27,8 +28,10 @@ import { AppComponent } from './app.component';
                     },
                     {
                         path: 'update-password',
-                        loadChildren: () => import('./users/users.module').then((m) => m.UsersModule)
+                        loadComponent: () => import('./users/change-password/change-password.component').then((m) => m.ChangePasswordComponent),
+                        data: { permission: 'Pages.Users' }
                     },
+                    { path: '**', redirectTo: 'products' }
                 ]
             }
         ])

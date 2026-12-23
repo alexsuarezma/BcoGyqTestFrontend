@@ -5,32 +5,3 @@
   background: #0f1623;
   color: #fff;
 }
-
-// Campos del login con ícono a la izquierda
-.auth-input-group {
-  position: relative;
-
-  > .auth-input-icon {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  > .form-control {
-    height: 48px;
-    padding-left: 2.9rem;
-  }
-
-  > .auth-input-toggle {
-    position: absolute;
-    right: 0.25rem;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  > .form-control.has-toggle {
-    padding-right: 3.25rem;
-  }
-}

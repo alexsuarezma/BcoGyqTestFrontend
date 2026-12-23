@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { PermissionCheckerService } from 'abp-ng2-module';
 import { AppSessionService } from '../session/app-session.service';
+import { HOME_PATH } from './home-path';
 
 @Injectable()
 export class AppRouteGuard {
@@ -29,6 +30,6 @@ export class AppRouteGuard {
     }
 
     selectBestRoute(): string {
-        return this._sessionService.user ? '/app/home' : '/account/login';
+        return this._sessionService.user ? HOME_PATH : '/account/login';
     }
 }

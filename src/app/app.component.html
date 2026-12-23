@@ -25,7 +25,14 @@
             <div id="kt_app_content_container" class="app-container container-fluid">
               <!-- En móvil la cabecera lleva la marca: el título va sobre el contenido -->
               @if (pageTitle(); as title) {
-                <h1 class="d-lg-none text-gray-900 fw-bold fs-2 pt-4">{{ title }}</h1>
+                <div class="d-flex d-lg-none align-items-center gap-2 pt-4 mb-2">
+                  @if (backLink(); as back) {
+                    <a [routerLink]="back.route" class="btn btn-icon w-45px h-45px ms-n3" [attr.aria-label]="back.label">
+                      <i class="ki-outline ki-left fs-1 text-gray-900" aria-hidden="true"></i>
+                    </a>
+                  }
+                  <h1 class="text-gray-900 fw-bold fs-2 m-0">{{ title }}</h1>
+                </div>
               }
               <router-outlet></router-outlet>
             </div>

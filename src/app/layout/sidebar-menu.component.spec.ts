@@ -1,6 +1,6 @@
 import { provideExperimentalZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { RouterModule, provideRouter } from '@angular/router';
+import { Router, RouterModule, provideRouter } from '@angular/router';
 import { PermissionCheckerService } from 'abp-ng2-module';
 import { CartService } from '@app/modules/sales/cart/cart.service';
 import { DsLocalizer } from '@shared/design-system/core/ds-localizer';
@@ -51,5 +51,33 @@ describe('SidebarMenuComponent', () => {
     count.set(4);
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('.ds-cart-count').textContent.trim()).toBe('4');
+  });
+
+  it('en la confirmación deja activo "Mi carrito" y pone su título', async () => {
+    const fixture = await render([]);
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: '**', children: [] }]);
+    await router.navigateByUrl('/app/checkout');
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('a.active').getAttribute('href')).toBe('/app/cart');
+    expect(TestBed.inject(LayoutStoreService).pageTitle()).toBe('ConfirmPurchase');
+  });
+
+  it('en el detalle de una compra ofrece volver a Mis compras', async () => {
+    const fixture = await render([]);
+    const router = TestBed.inject(Router);
+    const layout = TestBed.inject(LayoutStoreService);
+    router.resetConfig([{ path: '**', children: [] }]);
+    await router.navigateByUrl('/app/orders/15');
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('a.active').getAttribute('href')).toBe('/app/orders');
+    expect(layout.pageTitle()).toBe('OrderDetail');
+    expect(layout.backLink()?.route).toBe('/app/orders');
+
+    await router.navigateByUrl('/app/orders');
+    expect(layout.backLink()).toBeNull();
+    expect(layout.pageTitle()).toBe('MyOrders');
   });
 });

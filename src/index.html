@@ -17,5 +17,13 @@
   <!-- Las clases y atributos data-kt-app-* del body los aplica cada layout (shared/layout/body-layout.ts) -->
   <body id="kt_app_body">
     <app-root></app-root>
+    <!-- Se muestra si la configuración o la sesión no cargan (app-initializer.ts) -->
+    <div id="app-load-error" hidden>
+      <div class="d-flex flex-column flex-center text-center gap-3 min-vh-100 px-6" role="alert">
+        <h1 class="fs-2 fw-bold text-gray-900 m-0">No pudimos cargar la aplicación</h1>
+        <p class="text-gray-700 m-0">Revisa tu conexión e inténtalo otra vez.</p>
+        <button type="button" class="btn btn-primary h-45px py-0">Reintentar</button>
+      </div>
+    </div>
   </body>
 </html>

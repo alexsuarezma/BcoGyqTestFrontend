@@ -47,7 +47,7 @@ describe('AuthService', () => {
 
     ['//malicioso.test', '/\\malicioso.test', 'https://malicioso.test', '/account/login', null].forEach((url) => {
       service.redirectAfterLogin(url);
-      expect(location.assign.calls.mostRecent().args).withContext(String(url)).toEqual(['https://app.test/app/home']);
+      expect(location.assign.calls.mostRecent().args).withContext(String(url)).toEqual(['https://app.test/app/products']);
     });
   });
 

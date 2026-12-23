@@ -6,7 +6,7 @@
 </div>
 
 <!-- Marca y carrito (solo en móvil) -->
-<a routerLink="/app/home" class="d-flex d-lg-none flex-grow-1 align-items-center text-white fs-4 fw-bold">ShoppingCart</a>
+<a routerLink="/app/products" class="d-flex d-lg-none flex-grow-1 align-items-center text-white fs-4 fw-bold">ShoppingCart</a>
 <a routerLink="/app/cart" class="d-flex d-lg-none align-items-center justify-content-center gap-2 text-white fs-5 fw-bold h-45px min-w-45px"
   [attr.aria-label]="'MyCartWithCount' | localize: cartCount()">
   <i class="ki-outline ki-handcart fs-1 text-white" aria-hidden="true"></i>
@@ -15,10 +15,15 @@
 
 <!-- Título de la página actual -->
 <div class="d-none d-lg-flex flex-stack flex-lg-row-fluid" id="kt_app_header_wrapper">
-  <div class="page-title d-flex flex-column justify-content-center gap-1 me-3">
+  @if (backLink(); as back) {
+    <a [routerLink]="back.route" class="btn btn-icon btn-active-light w-45px h-45px align-self-center ms-n3 me-2" [attr.aria-label]="back.label">
+      <i class="ki-outline ki-left fs-1 text-gray-900" aria-hidden="true"></i>
+    </a>
+  }
+  <div class="page-title d-flex flex-column justify-content-center flex-grow-1 gap-1 me-3">
     <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 mb-1">
       <li class="breadcrumb-item text-gray-600 fw-bold lh-1">
-        <a routerLink="/app/home" class="text-gray-700 text-hover-primary me-1">
+        <a routerLink="/app/products" class="text-gray-700 text-hover-primary me-1">
           <i class="ki-outline ki-home text-gray-700 fs-6"></i>
         </a>
       </li>
@@ -29,7 +34,7 @@
         <li class="breadcrumb-item text-gray-500">{{ pageTitle() }}</li>
       }
     </ul>
-    <h1 class="text-gray-900 fw-bold fs-2 m-0">{{ pageTitle() || ("HomePage" | localize) }}</h1>
+    <h1 class="text-gray-900 fw-bold fs-2 m-0">{{ pageTitle() || ("Products" | localize) }}</h1>
   </div>
 
   <!-- Fecha actual -->

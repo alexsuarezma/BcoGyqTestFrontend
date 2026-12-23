@@ -35,7 +35,7 @@ describe('AppRouteGuard', () => {
   });
 
   it('sin permiso lleva a la página de inicio', () => {
-    expect(url(check('Pages.Catalog.Products'))).toBe('/app/home');
+    expect(url(check('Pages.Catalog.Products'))).toBe('/app/products');
   });
 
   it('deja pasar con permiso o si la ruta no lo pide', () => {

@@ -13,6 +13,11 @@ export class SidebarComponent extends AppComponentBase {
     super(injector);
   }
 
+  /** La API de cambio de contraseña (plantilla) exige este permiso. */
+  get canChangePassword(): boolean {
+    return this.isGranted('Pages.Users');
+  }
+
   get fullName(): string {
     const user = this.appSession.user;
     return user ? `${user.name} ${user.surname}` : '';

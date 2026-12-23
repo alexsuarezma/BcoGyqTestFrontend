@@ -1,53 +1,49 @@
-import { Component, Injector, signal } from '@angular/core';
-import { NgForm } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { finalize } from 'rxjs';
 import { readProblem } from '@shared/api/problem-details';
-import { AppComponentBase } from '@shared/app-component-base';
-import { accountModuleAnimation } from '@shared/animations/routerTransition';
 import { AuthService } from '@shared/auth/auth.service';
+import { DsLocalizer } from '@shared/design-system/core/ds-localizer';
+import { DsFormFieldComponent } from '@shared/design-system/form-field/ds-form-field.component';
+import { DsInputComponent } from '@shared/design-system/input/ds-input.component';
 
 @Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [ReactiveFormsModule, DsFormFieldComponent, DsInputComponent],
   templateUrl: './login.component.html',
-  animations: [accountModuleAnimation()]
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class LoginComponent extends AppComponentBase {
-  userNameOrEmail = '';
-  password = '';
-  showPassword = false;
+export class LoginComponent {
+  private readonly auth = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
+  readonly i18n = inject(DsLocalizer);
+
+  readonly form = inject(NonNullableFormBuilder).group({
+    userNameOrEmail: ['', Validators.required],
+    password: ['', Validators.required]
+  });
   readonly submitting = signal(false);
   readonly errorMessage = signal('');
 
-  constructor(
-    injector: Injector,
-    private _authService: AuthService,
-    private _route: ActivatedRoute
-  ) {
-    super(injector);
-  }
-
-  login(form: NgForm): void {
-    // Validar los datos antes de consumir el servicio
-    if (form.invalid) {
-      form.control.markAllAsTouched();
+  login(): void {
+    if (this.submitting()) {
+      return;
+    }
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
     }
 
     this.submitting.set(true);
     this.errorMessage.set('');
-    this._authService
-      .login({ userNameOrEmail: this.userNameOrEmail, password: this.password })
-      .pipe(finalize(() => this.submitting.set(false)))
-      .subscribe({
-        next: () => this._authService.redirectAfterLogin(this._route.snapshot.queryParamMap.get('returnUrl')),
-        error: (error) => {
-          const problem = readProblem(error);
-          this.errorMessage.set(problem.detail || this.l('UnexpectedError'));
-        }
-      });
-  }
-
-  forgotPassword(): void {
-    this.message.info(this.l('ForgotPasswordInfo'), this.l('ForgotPassword'));
+    this.auth.login(this.form.getRawValue()).subscribe({
+      // Sigue "enviando": la aplicación se recarga.
+      next: () => this.auth.redirectAfterLogin(this.route.snapshot.queryParamMap.get('returnUrl')),
+      error: (error) => {
+        this.submitting.set(false);
+        this.errorMessage.set(readProblem(error).detail || this.i18n.l('UnexpectedError'));
+      }
+    });
   }
 }

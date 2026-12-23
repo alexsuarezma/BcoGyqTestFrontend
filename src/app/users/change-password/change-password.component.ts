@@ -1,8 +1,9 @@
-import { Component, Injector } from '@angular/core';
+import { ChangeDetectorRef, Component, Injector, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs/operators';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/app-component-base';
+import { SharedModule } from '@shared/shared.module';
 import {
   ChangePasswordDto,
   UserServiceProxy
@@ -11,10 +12,13 @@ import { AbpValidationError } from '@shared/components/validation/abp-validation
 import { PASSWORD_MAX_LENGTH, PASSWORD_PATTERN } from '@shared/helpers/user-validation';
 
 @Component({
+  standalone: true,
+  imports: [SharedModule],
   templateUrl: './change-password.component.html',
   animations: [appModuleAnimation()]
 })
 export class ChangePasswordComponent extends AppComponentBase {
+  private readonly cd = inject(ChangeDetectorRef);
   saving = false;
   changePasswordDto = new ChangePasswordDto();
   readonly passwordMaxLength = PASSWORD_MAX_LENGTH;
@@ -50,11 +54,13 @@ export class ChangePasswordComponent extends AppComponentBase {
       .pipe(
         finalize(() => {
           this.saving = false;
+          // Sin zone.js, la respuesta no repinta sola el botón.
+          this.cd.markForCheck();
         })
       )
       .subscribe((success) => {
         if (success) {
-          abp.message.success('Password changed successfully', 'Success');
+          this.notify.success(this.l('PasswordUpdated'));
           this.router.navigate(['/']);
         }
       });

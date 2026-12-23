@@ -5,9 +5,9 @@ import { apiUrl } from '@shared/api/api-url';
 import { AppConsts } from '@shared/AppConsts';
 import { LoginInput, LoginResult } from './auth.models';
 import { BrowserLocation } from './browser-location';
+import { HOME_PATH } from './home-path';
 
 const LOGIN_PATH = '/account/login';
-const DEFAULT_PATH = '/app/home';
 
 /**
  * Sesión con token JWT. Entrar y salir recargan la aplicación porque ABP lee permisos y configuración al arrancar.
@@ -26,7 +26,7 @@ export class AuthService {
   /** Tras ingresar: vuelve a la ruta que se intentaba abrir, sólo si es interna. */
   redirectAfterLogin(returnUrl: string | null): void {
     const isInternal = !!returnUrl && /^\/(?![/\\])/.test(returnUrl) && !returnUrl.startsWith(LOGIN_PATH);
-    this.location.assign(this.appUrl(isInternal ? returnUrl : DEFAULT_PATH));
+    this.location.assign(this.appUrl(isInternal ? returnUrl : HOME_PATH));
   }
 
   logout(): void {

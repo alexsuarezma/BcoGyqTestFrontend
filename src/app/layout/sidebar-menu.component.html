@@ -2,7 +2,7 @@
   <nav [attr.aria-label]="'MainNavigation' | localize">
     @for (item of shopItems; track item.route) {
       <div class="menu-item">
-        <a class="menu-link" [routerLink]="item.route" routerLinkActive="active">
+        <a class="menu-link" [routerLink]="item.route" [class.active]="isActive(item)" [attr.aria-current]="isActive(item) ? 'page' : null">
           <span class="menu-icon"><i class="ki-outline fs-2" [class]="item.icon"></i></span>
           <span class="menu-title">{{ item.label | localize }}</span>
           @if (item.showsCartCount && cartCount() > 0) {
@@ -20,7 +20,7 @@
       </div>
       @for (item of adminItems; track item.route) {
         <div class="menu-item">
-          <a class="menu-link" [routerLink]="item.route" routerLinkActive="active">
+          <a class="menu-link" [routerLink]="item.route" [class.active]="isActive(item)" [attr.aria-current]="isActive(item) ? 'page' : null">
             <span class="menu-icon"><i class="ki-outline fs-2" [class]="item.icon"></i></span>
             <span class="menu-title">{{ item.label | localize }}</span>
           </a>

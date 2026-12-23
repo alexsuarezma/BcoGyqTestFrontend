@@ -13,6 +13,7 @@ export class AppComponent extends AppComponentBase implements OnInit, AfterViewI
   private _removeBodyLayout: () => void = () => {};
   private readonly _cartService = inject(CartService);
   readonly pageTitle = inject(LayoutStoreService).pageTitle;
+  readonly backLink = inject(LayoutStoreService).backLink;
 
   constructor(
     injector: Injector,

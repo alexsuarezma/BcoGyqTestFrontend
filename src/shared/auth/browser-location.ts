@@ -10,4 +10,8 @@ export class BrowserLocation {
   assign(url: string): void {
     location.href = url;
   }
+
+  reload(): void {
+    location.reload();
+  }
 }

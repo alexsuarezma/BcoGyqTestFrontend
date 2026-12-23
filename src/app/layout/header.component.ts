@@ -8,7 +8,9 @@ import { LayoutStoreService } from '@shared/layout/layout-store.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HeaderComponent {
-  readonly pageTitle = inject(LayoutStoreService).pageTitle;
+  private readonly layoutStore = inject(LayoutStoreService);
+  readonly pageTitle = this.layoutStore.pageTitle;
+  readonly backLink = this.layoutStore.backLink;
   readonly cartCount = inject(CartService).totalQuantity;
 
   /** Fecha larga en es-EC, p. ej. "Jueves, 4 de diciembre de 2026". */
