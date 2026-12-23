@@ -1,28 +1,29 @@
-import { Component, Injector } from '@angular/core';
+import { Component, Injector, signal } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { AbpSessionService } from 'abp-ng2-module';
+import { ActivatedRoute } from '@angular/router';
+import { finalize } from 'rxjs';
+import { readProblem } from '@shared/api/problem-details';
 import { AppComponentBase } from '@shared/app-component-base';
 import { accountModuleAnimation } from '@shared/animations/routerTransition';
-import { AppAuthService } from '@shared/auth/app-auth.service';
+import { AuthService } from '@shared/auth/auth.service';
 
 @Component({
   templateUrl: './login.component.html',
   animations: [accountModuleAnimation()]
 })
 export class LoginComponent extends AppComponentBase {
-  submitting = false;
+  userNameOrEmail = '';
+  password = '';
   showPassword = false;
+  readonly submitting = signal(false);
+  readonly errorMessage = signal('');
 
   constructor(
     injector: Injector,
-    public authService: AppAuthService,
-    private _sessionService: AbpSessionService
+    private _authService: AuthService,
+    private _route: ActivatedRoute
   ) {
     super(injector);
-  }
-
-  get multiTenancySideIsTeanant(): boolean {
-    return this._sessionService.tenantId > 0;
   }
 
   login(form: NgForm): void {
@@ -32,8 +33,18 @@ export class LoginComponent extends AppComponentBase {
       return;
     }
 
-    this.submitting = true;
-    this.authService.authenticate(() => (this.submitting = false));
+    this.submitting.set(true);
+    this.errorMessage.set('');
+    this._authService
+      .login({ userNameOrEmail: this.userNameOrEmail, password: this.password })
+      .pipe(finalize(() => this.submitting.set(false)))
+      .subscribe({
+        next: () => this._authService.redirectAfterLogin(this._route.snapshot.queryParamMap.get('returnUrl')),
+        error: (error) => {
+          const problem = readProblem(error);
+          this.errorMessage.set(problem.detail || this.l('UnexpectedError'));
+        }
+      });
   }
 
   forgotPassword(): void {

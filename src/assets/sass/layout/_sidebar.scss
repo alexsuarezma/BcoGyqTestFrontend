@@ -1,11 +1,10 @@
 //
-// Sidebar (backoffice BancoGuayaquil)
+// Sidebar de ShoppingCart
 //
 
 $app-sidebar-surface: #1B2535;      // tarjetas sobre el fondo del sidebar
 $app-sidebar-muted: #8C97A8;        // textos secundarios
 $app-sidebar-text: #D3D9E2;         // enlaces del menú
-$app-sidebar-accent: #5EEAD4;       // acento turquesa de la marca
 
 .app-sidebar {
     .hover-scroll-y {
@@ -27,24 +26,6 @@ $app-sidebar-accent: #5EEAD4;       // acento turquesa de la marca
         &:hover {
             background-color: $app-sidebar-surface;
         }
-    }
-
-    .app-sidebar-brand-mark {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        background-color: $app-sidebar-surface;
-    }
-
-    .app-sidebar-brand-name {
-        letter-spacing: .08em;
-    }
-
-    .app-sidebar-brand-subtitle {
-        color: $app-sidebar-muted;
     }
 }
 
@@ -168,8 +149,8 @@ $app-sidebar-accent: #5EEAD4;       // acento turquesa de la marca
 
     .app-sidebar-user-avatar {
         .symbol-label {
-            background-color: $app-sidebar-accent;
-            color: #0F1623;
+            background-color: $primary-light;
+            color: $primary-active;
         }
     }
 
@@ -193,5 +174,12 @@ $app-sidebar-accent: #5EEAD4;       // acento turquesa de la marca
                 color: $white;
             }
         }
+    }
+}
+
+// Móvil: barra superior oscura con menú, marca y carrito
+@include media-breakpoint-down(lg) {
+    .app-header {
+        background-color: $app-sidebar-base-bg-color;
     }
 }

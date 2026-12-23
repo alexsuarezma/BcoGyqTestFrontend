@@ -1,8 +1,9 @@
-import { AfterViewInit, Component, Injector, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { AfterViewInit, Component, Injector, OnDestroy, OnInit, Renderer2, inject } from '@angular/core';
 import { AppComponentBase } from '@shared/app-component-base';
-import { SignalRAspNetCoreHelper } from '@shared/helpers/SignalRAspNetCoreHelper';
 import { applyBodyLayout, BACKOFFICE_BODY_LAYOUT } from '@shared/layout/body-layout';
 import { initMetronicComponents } from '@shared/layout/metronic-init';
+import { LayoutStoreService } from '@shared/layout/layout-store.service';
+import { CartService } from './modules/sales/cart/cart.service';
 
 /** Layout del backoffice (Metronic demo27): header, sidebar, contenido y footer. */
 @Component({
@@ -10,6 +11,8 @@ import { initMetronicComponents } from '@shared/layout/metronic-init';
 })
 export class AppComponent extends AppComponentBase implements OnInit, AfterViewInit, OnDestroy {
   private _removeBodyLayout: () => void = () => {};
+  private readonly _cartService = inject(CartService);
+  readonly pageTitle = inject(LayoutStoreService).pageTitle;
 
   constructor(
     injector: Injector,
@@ -21,22 +24,8 @@ export class AppComponent extends AppComponentBase implements OnInit, AfterViewI
   ngOnInit(): void {
     this._removeBodyLayout = applyBodyLayout(this.renderer, BACKOFFICE_BODY_LAYOUT);
 
-    SignalRAspNetCoreHelper.initSignalR();
-
-    abp.event.on('abp.notifications.received', (userNotification) => {
-      abp.notifications.showUiNotifyForUserNotification(userNotification);
-
-      // Desktop notification
-      Push.create('AbpZeroTemplate', {
-        body: userNotification.notification.data.message,
-        icon: abp.appPath + 'assets/app-logo-small.png',
-        timeout: 6000,
-        onClick: function () {
-          window.focus();
-          this.close();
-        }
-      });
-    });
+    // Para el contador del menú. Si falla, la pantalla del carrito muestra el error.
+    this._cartService.load().subscribe({ error: () => undefined });
   }
 
   ngAfterViewInit(): void {

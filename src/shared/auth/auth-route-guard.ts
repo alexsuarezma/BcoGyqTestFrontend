@@ -1,49 +1,34 @@
 import { Injectable } from '@angular/core';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { PermissionCheckerService } from 'abp-ng2-module';
 import { AppSessionService } from '../session/app-session.service';
 
-import { Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-
 @Injectable()
-export class AppRouteGuard  {
-
+export class AppRouteGuard {
     constructor(
         private _permissionChecker: PermissionCheckerService,
         private _router: Router,
         private _sessionService: AppSessionService,
     ) { }
 
-    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
+    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree {
         if (!this._sessionService.user) {
-            this._router.navigate(['/account/login']);
-            return false;
+            return this._router.createUrlTree(['/account/login'], { queryParams: { returnUrl: state.url } });
         }
 
-        if (!route.data || !route.data['permission']) {
+        const permission = route.data?.['permission'];
+        if (!permission || this._permissionChecker.isGranted(permission)) {
             return true;
         }
 
-        if (this._permissionChecker.isGranted(route.data['permission'])) {
-            return true;
-        }
-
-        this._router.navigate([this.selectBestRoute()]);
-        return false;
+        return this._router.parseUrl(this.selectBestRoute());
     }
 
-    canActivateChild(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
+    canActivateChild(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree {
         return this.canActivate(route, state);
     }
 
     selectBestRoute(): string {
-        if (!this._sessionService.user) {
-            return '/account/login';
-        }
-
-        if (this._permissionChecker.isGranted('Pages.Users')) {
-            return '/app/admin/users';
-        }
-
-        return '/app/home';
+        return this._sessionService.user ? '/app/home' : '/account/login';
     }
 }

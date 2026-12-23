@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, Injector } from '@angular/core';
 import { AppComponentBase } from '@shared/app-component-base';
-import { AppAuthService } from '@shared/auth/app-auth.service';
+import { AuthService } from '@shared/auth/auth.service';
 
 @Component({
   // tslint:disable-next-line:component-selector
@@ -9,7 +9,7 @@ import { AppAuthService } from '@shared/auth/app-auth.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SidebarComponent extends AppComponentBase {
-  constructor(injector: Injector, private _authService: AppAuthService) {
+  constructor(injector: Injector, private _authService: AuthService) {
     super(injector);
   }
 

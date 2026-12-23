@@ -15,8 +15,4 @@ export class AppConsts {
     static readonly localization = {
         defaultLocalizationSourceName: 'ShoppingCart'
     };
-
-    static readonly authorization = {
-        encryptedAuthTokenName: 'enc_auth_token'
-    };
 }

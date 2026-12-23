@@ -1,12 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClientJsonpModule } from '@angular/common/http';
-import { HttpClientModule } from '@angular/common/http';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { AccountRoutingModule } from './account-routing.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import { SharedModule } from '@shared/shared.module';
+import { DsBrandMarkComponent } from '@shared/design-system/brand-mark/ds-brand-mark.component';
 import { AccountComponent } from './account.component';
 import { LoginComponent } from './login/login.component';
 import { AccountLanguagesComponent } from './layout/account-languages.component';
@@ -17,9 +16,8 @@ import { AccountFooterComponent } from './layout/account-footer.component';
     imports: [
         CommonModule,
         FormsModule,
-        HttpClientModule,
-        HttpClientJsonpModule,
         SharedModule,
+        DsBrandMarkComponent,
         ServiceProxyModule,
         AccountRoutingModule,
         ModalModule.forChild()

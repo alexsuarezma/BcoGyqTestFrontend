@@ -1,43 +1,31 @@
-<div id="kt_app_sidebar_menu" class="menu menu-column menu-rounded menu-sub-indention menu-active-bg">
-  @for (item of menuItems; track item) {
-    <ng-container *ngTemplateOutlet="menuItemTemplate; context: { item: item }"></ng-container>
-  }
-</div>
-
-<ng-template #menuItemTemplate let-item="item">
-  @if (isMenuItemVisible(item)) {
-    @if (item.children) {
-      <!-- Grupo con submenú: el acordeón lo maneja Angular con la clase "show" -->
-      <div class="menu-item menu-accordion" [class.show]="!item.isCollapsed" [class.here]="item.isActive">
-        <span class="menu-link" (click)="item.isCollapsed = !item.isCollapsed">
-          <span class="menu-icon"><i class="{{ item.icon }} fs-2"></i></span>
-          <span class="menu-title">{{ item.label }}</span>
-          <span class="menu-arrow"></span>
-        </span>
-        <div class="menu-sub menu-sub-accordion">
-          @for (child of item.children; track child) {
-            <ng-container *ngTemplateOutlet="menuItemTemplate; context: { item: child }"></ng-container>
-          }
-        </div>
-      </div>
-    } @else if (item.route && item.route.indexOf('http') == 0) {
+<div id="kt_app_sidebar_menu" class="menu menu-column menu-rounded menu-active-bg">
+  <nav [attr.aria-label]="'MainNavigation' | localize">
+    @for (item of shopItems; track item.route) {
       <div class="menu-item">
-        <a class="menu-link" target="_blank" [href]="item.route">
-          <span class="menu-icon"><i class="{{ item.icon }} fs-2"></i></span>
-          <span class="menu-title">{{ item.label }}</span>
-        </a>
-      </div>
-    } @else {
-      <div class="menu-item">
-        <a class="menu-link" [routerLink]="item.route" [class.active]="item.isActive">
-          @if (item.parentId) {
-            <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-          } @else {
-            <span class="menu-icon"><i class="{{ item.icon }} fs-2"></i></span>
+        <a class="menu-link" [routerLink]="item.route" routerLinkActive="active">
+          <span class="menu-icon"><i class="ki-outline fs-2" [class]="item.icon"></i></span>
+          <span class="menu-title">{{ item.label | localize }}</span>
+          @if (item.showsCartCount && cartCount() > 0) {
+            <span class="menu-badge"><span class="badge badge-circle bg-white text-gray-900 ds-cart-count">{{ cartCount() }}</span></span>
           }
-          <span class="menu-title">{{ item.label }}</span>
         </a>
       </div>
     }
+  </nav>
+
+  @if (adminItems.length) {
+    <nav class="mt-6" [attr.aria-label]="'Administration' | localize">
+      <div class="menu-item">
+        <div class="menu-content"><span class="menu-heading">{{ "Administration" | localize }}</span></div>
+      </div>
+      @for (item of adminItems; track item.route) {
+        <div class="menu-item">
+          <a class="menu-link" [routerLink]="item.route" routerLinkActive="active">
+            <span class="menu-icon"><i class="ki-outline fs-2" [class]="item.icon"></i></span>
+            <span class="menu-title">{{ item.label | localize }}</span>
+          </a>
+        </div>
+      }
+    </nav>
   }
-</ng-template>
+</div>

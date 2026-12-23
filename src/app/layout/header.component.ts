@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { CartService } from '@app/modules/sales/cart/cart.service';
 import { LayoutStoreService } from '@shared/layout/layout-store.service';
 
 @Component({
@@ -8,6 +9,7 @@ import { LayoutStoreService } from '@shared/layout/layout-store.service';
 })
 export class HeaderComponent {
   readonly pageTitle = inject(LayoutStoreService).pageTitle;
+  readonly cartCount = inject(CartService).totalQuantity;
 
   /** Fecha larga en es-EC, p. ej. "Jueves, 4 de diciembre de 2026". */
   readonly today = capitalize(

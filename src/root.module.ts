@@ -9,6 +9,7 @@ import { CollapseModule } from 'ngx-bootstrap/collapse';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 
 import { AbpHttpInterceptor } from 'abp-ng2-module';
+import { AuthInterceptor } from '@shared/auth/auth.interceptor';
 
 import { SharedModule } from '@shared/shared.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
@@ -45,7 +46,9 @@ export function getCurrentLanguage(): string {
   providers: [
     provideExperimentalZonelessChangeDetection(),
     provideClientHydration(),
-    { provide: HTTP_INTERCEPTORS, useClass: AbpHttpInterceptor, multi: true },
+    // AuthInterceptor delega en AbpHttpInterceptor sólo las rutas de ABP
+    AbpHttpInterceptor,
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     {
       provide: APP_INITIALIZER,
       useFactory: (appInitializer: AppInitializer) => appInitializer.init(),

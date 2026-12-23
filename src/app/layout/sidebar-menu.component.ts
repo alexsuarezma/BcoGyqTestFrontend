@@ -1,140 +1,64 @@
-import { Component, Injector, OnInit } from '@angular/core';
-import { AppComponentBase } from '@shared/app-component-base';
-import {
-    Router,
-    RouterEvent,
-    NavigationEnd,
-    PRIMARY_OUTLET
-} from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
-import { filter } from 'rxjs/operators';
-import { MenuItem } from '@shared/layout/menu-item';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { PermissionCheckerService } from 'abp-ng2-module';
+import { filter } from 'rxjs';
+import { CartService } from '@app/modules/sales/cart/cart.service';
+import { DsLocalizer } from '@shared/design-system/core/ds-localizer';
 import { LayoutStoreService } from '@shared/layout/layout-store.service';
 
+export interface MenuEntry {
+  /** Clave de localización. */
+  label: string;
+  route: string;
+  icon: string;
+  permission?: string;
+  showsCartCount?: boolean;
+}
+
+const SHOP_MENU: MenuEntry[] = [
+  { label: 'Products', route: '/app/products', icon: 'ki-element-11' },
+  { label: 'MyCart', route: '/app/cart', icon: 'ki-handcart', showsCartCount: true },
+  { label: 'MyOrders', route: '/app/orders', icon: 'ki-bill' }
+];
+
+const ADMIN_MENU: MenuEntry[] = [
+  { label: 'ProductManagement', route: '/app/admin/products', icon: 'ki-package', permission: 'Pages.Catalog.Products' },
+  { label: 'Users', route: '/app/users', icon: 'ki-people', permission: 'Pages.Users' },
+  { label: 'Roles', route: '/app/roles', icon: 'ki-shield-tick', permission: 'Pages.Roles' }
+];
+
 @Component({
-    selector: 'sidebar-menu',
-    templateUrl: './sidebar-menu.component.html'
+  selector: 'sidebar-menu',
+  templateUrl: './sidebar-menu.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SidebarMenuComponent extends AppComponentBase implements OnInit {
-    menuItems: MenuItem[];
-    menuItemsMap: { [key: number]: MenuItem } = {};
-    activatedMenuItems: MenuItem[] = [];
-    routerEvents: BehaviorSubject<RouterEvent> = new BehaviorSubject(undefined);
-    homeRoute = '/app/home';
+export class SidebarMenuComponent {
+  private readonly router = inject(Router);
+  private readonly layoutStore = inject(LayoutStoreService);
+  private readonly i18n = inject(DsLocalizer);
 
-    constructor(
-        injector: Injector,
-        private router: Router,
-        private _layoutStore: LayoutStoreService
-    ) {
-        super(injector);
-    }
+  readonly cartCount = inject(CartService).totalQuantity;
+  readonly shopItems = SHOP_MENU;
+  readonly adminItems: MenuEntry[];
 
-    ngOnInit(): void {
-        this.menuItems = this.getMenuItems();
-        this.patchMenuItems(this.menuItems);
+  constructor() {
+    const permissions = inject(PermissionCheckerService);
+    this.adminItems = ADMIN_MENU.filter((item) => permissions.isGranted(item.permission!));
 
-        this.activateByUrl(this.router.url);
-        this.router.events
-            .pipe(filter((event) => event instanceof NavigationEnd))
-            .subscribe((event: NavigationEnd) => this.activateByUrl(event.urlAfterRedirects));
-    }
+    this.setTitle(this.router.url);
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
+      .subscribe((event) => this.setTitle(event.urlAfterRedirects));
+  }
 
-    getMenuItems(): MenuItem[] {
-        return [
-            new MenuItem(this.l('HomePage'), '/app/home', 'ki-outline ki-home-2'),
-            new MenuItem(
-                this.l('Roles'),
-                '/app/roles',
-                'ki-outline ki-shield-tick',
-                'Pages.Roles'
-            ),
-            new MenuItem(
-                this.l('Users'),
-                '/app/users',
-                'ki-outline ki-people',
-                'Pages.Users'
-            )
-        ];
-    }
-
-    private activateByUrl(url: string): void {
-        const currentUrl = url !== '/' ? url : this.homeRoute;
-        const primaryUrlSegmentGroup = this.router.parseUrl(currentUrl).root
-            .children[PRIMARY_OUTLET];
-        if (primaryUrlSegmentGroup) {
-            this.activateMenuItems('/' + primaryUrlSegmentGroup.toString());
-        }
-
-        // El primer ítem activado es el más específico (la hoja)
-        this._layoutStore.setPageTitle(this.activatedMenuItems[0]?.label ?? '');
-    }
-
-    patchMenuItems(items: MenuItem[], parentId?: number): void {
-        items.forEach((item: MenuItem, index: number) => {
-            item.id = parentId ? Number(parentId + '' + (index + 1)) : index + 1;
-            if (parentId) {
-                item.parentId = parentId;
-            }
-            if (parentId || item.children) {
-                this.menuItemsMap[item.id] = item;
-            }
-            if (item.children) {
-                this.patchMenuItems(item.children, item.id);
-            }
-        });
-    }
-
-    activateMenuItems(url: string): void {
-        this.deactivateMenuItems(this.menuItems);
-        this.activatedMenuItems = [];
-        const foundedItems = this.findMenuItemsByUrl(url, this.menuItems);
-        foundedItems.forEach((item) => {
-            this.activateMenuItem(item);
-        });
-    }
-
-    deactivateMenuItems(items: MenuItem[]): void {
-        items.forEach((item: MenuItem) => {
-            item.isActive = false;
-            item.isCollapsed = true;
-            if (item.children) {
-                this.deactivateMenuItems(item.children);
-            }
-        });
-    }
-
-    findMenuItemsByUrl(
-        url: string,
-        items: MenuItem[],
-        foundedItems: MenuItem[] = []
-    ): MenuItem[] {
-        items.forEach((item: MenuItem) => {
-            // Coincide la ruta exacta o una ruta hija (p. ej. /app/customers/123 activa /app/customers)
-            if (item.route && (url === item.route || url.startsWith(item.route + '/'))) {
-                foundedItems.push(item);
-            } else if (item.children) {
-                this.findMenuItemsByUrl(url, item.children, foundedItems);
-            }
-        });
-        return foundedItems;
-    }
-
-    activateMenuItem(item: MenuItem): void {
-        item.isActive = true;
-        if (item.children) {
-            item.isCollapsed = false;
-        }
-        this.activatedMenuItems.push(item);
-        if (item.parentId) {
-            this.activateMenuItem(this.menuItemsMap[item.parentId]);
-        }
-    }
-
-    isMenuItemVisible(item: MenuItem): boolean {
-        if (!item.permissionName) {
-            return true;
-        }
-        return this.permission.isGranted(item.permissionName);
-    }
+  /** El título de la cabecera sale de la opción activa (incluidas sus rutas hijas). */
+  private setTitle(url: string): void {
+    const path = url.split('?')[0];
+    const active = [...SHOP_MENU, ...ADMIN_MENU].find((item) => path === item.route || path.startsWith(item.route + '/'));
+    this.layoutStore.setPageTitle(active ? this.i18n.l(active.label) : '');
+  }
 }

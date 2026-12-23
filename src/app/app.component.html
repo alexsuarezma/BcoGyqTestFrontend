@@ -23,6 +23,10 @@
         <div class="d-flex flex-column flex-column-fluid">
           <div id="kt_app_content" class="app-content flex-column-fluid">
             <div id="kt_app_content_container" class="app-container container-fluid">
+              <!-- En móvil la cabecera lleva la marca: el título va sobre el contenido -->
+              @if (pageTitle(); as title) {
+                <h1 class="d-lg-none text-gray-900 fw-bold fs-2 pt-4">{{ title }}</h1>
+              }
               <router-outlet></router-outlet>
             </div>
           </div>
