@@ -31,9 +31,15 @@ export class DsProductCardComponent {
   readonly i18n = inject(DsLocalizer);
 
   readonly product = input.required<DsProduct>();
-  /** Bloquea el botón mientras se agrega. */
+  /** Bloquea el botón mientras se agrega. Sin `disabled`, que le quitaría el foco de teclado. */
   readonly adding = input(false);
   readonly add = output<void>();
 
   readonly icon = computed(() => CATEGORY_ICONS[this.product().category.name] ?? 'ki-package');
+
+  onAdd(): void {
+    if (!this.adding()) {
+      this.add.emit();
+    }
+  }
 }

@@ -44,5 +44,13 @@ describe('DsDataGridComponent', () => {
     expect(el().querySelector('tbody th')!.textContent!.trim()).toBe('Mouse');
     expect(el().querySelector('tbody td')!.textContent!.trim()).toBe('PER-002');
   });
+
+  it('al recargar conserva la fila del mismo id, y con ella el foco', async () => {
+    await set({ rows: [{ id: 7, name: 'Mouse', code: 'PER-002' }], total: 1 });
+    const row = el().querySelector('tbody tr');
+    await set({ rows: [{ id: 7, name: 'Mouse óptico', code: 'PER-002' }] });
+    expect(el().querySelector('tbody tr')).toBe(row);
+    expect(row!.textContent).toContain('Mouse óptico');
+  });
 });
 

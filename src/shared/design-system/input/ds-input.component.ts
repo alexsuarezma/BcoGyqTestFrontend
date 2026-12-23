@@ -23,6 +23,8 @@ export class DsInputComponent extends DsValueAccessor<string | number> implement
   readonly placeholder = input('');
   readonly maxlength = input<number | null>(null);
   readonly autocomplete = input('off');
+  /** Texto ya localizado, para un campo sin etiqueta visible (búsqueda). */
+  readonly ariaLabel = input<string | null>(null);
 
   readonly revealed = signal(false);
   readonly inputType = computed(() => (this.type() === 'password' && this.revealed() ? 'text' : this.type()));

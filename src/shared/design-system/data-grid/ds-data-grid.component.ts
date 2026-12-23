@@ -41,6 +41,11 @@ export class DsDataGridComponent<T extends object> {
   readonly cellMap = computed(() => new Map(this.cells().map((cell) => [cell.field(), cell.template])));
   readonly showSkeleton = computed(() => this.loading() && this.rows().length === 0);
 
+  /** Con el id, al recargar se conservan las filas y el foco que haya en ellas. */
+  key(row: T): unknown {
+    return (row as { id?: unknown }).id ?? row;
+  }
+
   value(row: T, field: string): unknown {
     return (row as Record<string, unknown>)[field];
   }

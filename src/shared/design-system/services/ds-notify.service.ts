@@ -29,7 +29,7 @@ export class DsNotifyService {
       showConfirmButton: !!options.action,
       confirmButtonText: options.action?.label,
       buttonsStyling: false,
-      customClass: { popup: 'ds-toast-error', confirmButton: 'btn btn-link p-0 fw-semibold' },
+      customClass: { popup: 'ds-toast-error', confirmButton: 'btn btn-link text-primary p-0 m-0 fw-semibold' },
       timer: options.action ? undefined : 8000
     });
     if (result.isConfirmed) {

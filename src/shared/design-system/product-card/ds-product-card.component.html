@@ -10,8 +10,8 @@
       <ds-badge [stock]="product().stock"></ds-badge>
     </div>
     @if (product().stock > 0) {
-      <button type="button" class="btn btn-primary h-45px py-0" [disabled]="adding()"
-        [attr.aria-label]="i18n.l('AddProductToCart', product().name)" (click)="add.emit()">
+      <button type="button" class="btn btn-primary h-45px py-0" [class.disabled]="adding()" [attr.aria-disabled]="adding() || null"
+        [attr.aria-label]="i18n.l('AddProductToCart', product().name)" (click)="onAdd()">
         @if (adding()) {
           <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
         }

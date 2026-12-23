@@ -3,6 +3,7 @@
     class="form-control"
     [class.pe-14]="type() === 'password'"
     [attr.id]="inputId()"
+    [attr.aria-label]="ariaLabel()"
     [type]="inputType()"
     [attr.aria-invalid]="ariaInvalid()"
     [attr.aria-describedby]="ariaDescribedBy()"

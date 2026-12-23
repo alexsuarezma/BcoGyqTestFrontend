@@ -12,5 +12,7 @@ export class DsModalHeaderComponent {
 
   /** Texto ya localizado. */
   readonly title = input.required<string>();
+  /** `id` del título, para el `aria-labelledby` del modal. */
+  readonly titleId = input<string | null>(null);
   readonly closed = output<void>();
 }

@@ -34,7 +34,7 @@
               </tr>
             }
           } @else {
-            @for (row of rows(); track row) {
+            @for (row of rows(); track key(row)) {
               <tr>
                 @for (column of columns(); track column.field; let first = $first) {
                   @if (first) {
