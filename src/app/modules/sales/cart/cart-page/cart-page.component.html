@@ -1,0 +1,73 @@
+<div class="d-flex flex-column gap-6 pt-3 pt-lg-0">
+  @if (loading()) {
+    <div class="d-flex justify-content-center py-20">
+      <div class="spinner-border text-primary" role="status"><span class="visually-hidden">{{ i18n.l('PleaseWait') }}</span></div>
+    </div>
+  } @else if (failed()) {
+    <div class="card">
+      <ds-empty-state [title]="i18n.l('ErrorLoadingData')" [alert]="true">
+        <button type="button" class="btn btn-primary ds-retry" (click)="load()">{{ i18n.l('Retry') }}</button>
+      </ds-empty-state>
+    </div>
+  } @else if (!cart()?.items?.length) {
+    <div class="card">
+      <ds-empty-state [title]="i18n.l('CartIsEmpty')" [message]="i18n.l('CartIsEmptyHint')">
+        <a routerLink="/app/products" class="btn btn-primary">{{ i18n.l('ViewProducts') }}</a>
+      </ds-empty-state>
+    </div>
+  } @else {
+    <div class="row g-6 align-items-start">
+      <div class="col-xl-8 d-flex flex-column align-items-start gap-3">
+        <ul class="card list-unstyled w-100 m-0 ds-lines" tabindex="-1">
+          @for (item of cart()!.items; track item.productId; let last = $last) {
+            <li class="d-flex flex-wrap align-items-center gap-4 p-5 ds-line" [class.border-bottom]="!last">
+              <div class="d-flex flex-column flex-grow-1 min-w-200px gap-1">
+                <span class="fs-5 fw-semibold">{{ item.name }}</span>
+                <span class="text-gray-700 fs-7">{{ item.code }} · {{ i18n.l('UnitPriceEach', item.unitPrice | dsMoney) }}</span>
+                @if (lineMessage(item); as message) {
+                  <span class="ds-text-danger fs-7 fw-semibold" role="alert">{{ message }}</span>
+                }
+              </div>
+              <ds-quantity-stepper
+                [value]="item.quantity"
+                [max]="item.availableStock"
+                [itemName]="item.name"
+                [invalid]="!!lineMessage(item)"
+                [disabled]="saving().has(item.productId) || clearing() || item.availableStock <= 0"
+                (valueChange)="change(item, $event)"
+                (maxReached)="atLimit.set(item.productId)"
+              ></ds-quantity-stepper>
+              <span class="fs-5 fw-bold text-end min-w-90px ms-auto">{{ item.subtotal | dsMoney }}</span>
+              <button type="button" class="btn btn-icon btn-active-light-danger w-45px h-45px ds-remove"
+                [disabled]="saving().has(item.productId) || clearing()"
+                [attr.aria-label]="i18n.l('RemoveFromCart', item.name)" (click)="remove(item)">
+                <i class="ki-outline ki-trash fs-2" aria-hidden="true"></i>
+              </button>
+            </li>
+          }
+        </ul>
+        <button type="button" class="btn btn-active-light-danger ds-text-danger h-45px py-0 px-3 ds-clear-cart"
+          [disabled]="clearing() || saving().size > 0" (click)="clear()">
+          {{ i18n.l('ClearCart') }}
+        </button>
+      </div>
+
+      <aside class="col-xl-4">
+        <div class="card">
+          <div class="card-body d-flex flex-column gap-5 p-6">
+            <ds-order-summary [subtotal]="cart()!.subtotal" [discountRate]="cart()!.discountRate" [discount]="cart()!.discount" [total]="cart()!.total"></ds-order-summary>
+            <div class="d-flex flex-column gap-3">
+              @if (hasShortage()) {
+                <button type="button" class="btn btn-secondary h-50px text-gray-700 ds-continue" disabled>{{ i18n.l('ContinueToCheckout') }}</button>
+                <span class="ds-text-danger fs-7">{{ i18n.l('AdjustMarkedQuantities') }}</span>
+              } @else {
+                <a routerLink="/app/checkout" class="btn btn-primary h-50px d-flex flex-center ds-continue">{{ i18n.l('ContinueToCheckout') }}</a>
+              }
+              <a routerLink="/app/products" class="btn btn-active-light-primary text-primary h-50px d-flex flex-center">{{ i18n.l('ContinueShopping') }}</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  }
+</div>

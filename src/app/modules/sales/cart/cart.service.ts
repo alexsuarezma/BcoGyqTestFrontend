@@ -1,16 +1,21 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { AsyncSubject, EMPTY, Observable, concat, finalize, tap } from 'rxjs';
 import { apiUrl } from '@shared/api/api-url';
 import { Cart } from './cart.models';
 
 const EMPTY_CART: Cart = { items: [], totalQuantity: 0, subtotal: 0, discountRate: 0, discount: 0, total: 0 };
 
-/** El carrito es el que devuelve la API: aquí no se calcula nada. */
+/**
+ * El carrito es el que devuelve la API: aquí no se calcula nada.
+ * Las peticiones salen de una en una: cada respuesta trae el carrito entero y una atrasada pisaría a una más nueva.
+ */
 @Injectable({ providedIn: 'root' })
 export class CartService {
   private readonly http = inject(HttpClient);
   private readonly state = signal<Cart | null>(null);
+  /** Termina cuando lo hace la última petición pedida. */
+  private last: Observable<never> = EMPTY;
 
   /** `null` mientras no se haya cargado. */
   readonly cart = this.state.asReadonly();
@@ -34,7 +39,7 @@ export class CartService {
   }
 
   clear(): Observable<void> {
-    return this.http.delete<void>(apiUrl('cart')).pipe(tap(() => this.reset()));
+    return this.inOrder(this.http.delete<void>(apiUrl('cart')).pipe(tap(() => this.reset())));
   }
 
   /** Deja el carrito vacío sin llamar a la API (la compra ya lo vació). */
@@ -43,6 +48,21 @@ export class CartService {
   }
 
   private keep(request: Observable<Cart>): Observable<Cart> {
-    return request.pipe(tap((cart) => this.state.set(cart)));
+    return this.inOrder(request.pipe(tap((cart) => this.state.set(cart))));
+  }
+
+  /** Pone la petición en la cola: sale cuando terminan las anteriores. */
+  inOrder<T>(request: Observable<T>): Observable<T> {
+    return new Observable<T>((subscriber) => {
+      const previous = this.last;
+      const done = new AsyncSubject<never>();
+      this.last = done;
+      return concat(previous, request)
+        .pipe(
+          // Si se cancela mientras espera, la siguiente sigue esperando a la anterior.
+          finalize(() => previous.subscribe({ complete: () => done.complete() }))
+        )
+        .subscribe(subscriber);
+    });
   }
 }

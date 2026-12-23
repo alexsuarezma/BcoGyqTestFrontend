@@ -11,9 +11,9 @@ export class OrdersService {
   private readonly http = inject(HttpClient);
   private readonly cart = inject(CartService);
 
-  /** Compra el carrito del usuario. */
+  /** Compra el carrito del usuario. Va en la cola del carrito: compra lo último que se guardó. */
   create(): Observable<Order> {
-    return this.http.post<Order>(apiUrl('orders'), null).pipe(tap(() => this.cart.reset()));
+    return this.cart.inOrder(this.http.post<Order>(apiUrl('orders'), null).pipe(tap(() => this.cart.reset())));
   }
 
   list(page = 1, pageSize = 12): Observable<Paged<OrderSummary>> {

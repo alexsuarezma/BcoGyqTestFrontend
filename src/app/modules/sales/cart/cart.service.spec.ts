@@ -60,4 +60,30 @@ describe('CartService', () => {
     expect(service.cart()?.items).toEqual([]);
     expect(service.totalQuantity()).toBe(0);
   });
+
+  it('envía una petición a la vez, para que una respuesta atrasada no pise a otra', () => {
+    service.update(1, 2).subscribe({ error: () => undefined });
+    service.update(2, 3).subscribe();
+    service.load().subscribe();
+
+    http.expectNone(`${url}/items/2`);
+    http.expectNone(url);
+    http.expectOne(`${url}/items/1`).flush(null, { status: 409, statusText: 'Conflict' });
+
+    http.expectNone(url);
+    respond('PUT', '/items/2', { quantity: 3 }, cart(3));
+    respond('GET', '', null, cart(3));
+
+    expect(service.totalQuantity()).toBe(3);
+  });
+
+  it('cancelar una petición que espera no adelanta a la siguiente', () => {
+    service.update(1, 2).subscribe();
+    service.load().subscribe().unsubscribe();
+    service.update(2, 3).subscribe();
+
+    http.expectNone(`${url}/items/2`);
+    respond('PUT', '/items/1', { quantity: 2 }, cart(2));
+    respond('PUT', '/items/2', { quantity: 3 }, cart(3));
+  });
 });

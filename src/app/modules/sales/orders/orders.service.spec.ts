@@ -32,6 +32,15 @@ describe('OrdersService', () => {
     expect(reset).toHaveBeenCalled();
   });
 
+  it('compra cuando ya se guardaron los cambios del carrito', () => {
+    TestBed.inject(CartService).update(1, 2).subscribe();
+    service.create().subscribe();
+
+    http.expectNone(url);
+    http.expectOne('https://api.test/api/cart/items/1').flush({});
+    http.expectOne(url).flush({});
+  });
+
   it('conserva el carrito si la compra falla', () => {
     service.create().subscribe({ error: () => undefined });
     http.expectOne(url).flush(null, { status: 409, statusText: 'Conflict' });

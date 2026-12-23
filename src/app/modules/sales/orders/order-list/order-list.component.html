@@ -1,0 +1,39 @@
+<div class="d-flex flex-column gap-6 pt-3 pt-lg-0">
+  @if (loading()) {
+    <div class="d-flex justify-content-center py-20">
+      <div class="spinner-border text-primary" role="status"><span class="visually-hidden">{{ i18n.l('PleaseWait') }}</span></div>
+    </div>
+  } @else if (failed()) {
+    <div class="card">
+      <ds-empty-state [title]="i18n.l('ErrorLoadingData')" [alert]="true">
+        <button type="button" class="btn btn-primary ds-retry" (click)="retry()">{{ i18n.l('Retry') }}</button>
+      </ds-empty-state>
+    </div>
+  } @else if (!items().length) {
+    <div class="card">
+      <ds-empty-state [title]="i18n.l('NoOrders')" [message]="i18n.l('NoOrdersHint')">
+        <a routerLink="/app/products" class="btn btn-primary">{{ i18n.l('ViewProducts') }}</a>
+      </ds-empty-state>
+    </div>
+  } @else {
+    <ul class="card list-unstyled m-0">
+      @for (order of items(); track order.id; let last = $last) {
+        <li [class.border-bottom]="!last">
+          <a [routerLink]="['/app/orders', order.id]" class="d-flex align-items-center gap-4 p-5 text-gray-900 text-hover-primary ds-order">
+            <span class="d-flex flex-column flex-grow-1 min-w-0 gap-1">
+              <span class="fs-5 fw-semibold">{{ order.number }}</span>
+              <span class="text-gray-700 fs-7">{{ order.createdAt | dsDate }} · {{ units(order) }}</span>
+            </span>
+            <span class="fs-4 fw-bold">{{ order.total | dsMoney }}</span>
+            <i class="ki-outline ki-right fs-3 text-primary" aria-hidden="true"></i>
+          </a>
+        </li>
+      }
+    </ul>
+    @if (total() > pageSize) {
+      <ds-pagination [page]="page()" [pageSize]="pageSize" [total]="total()" summaryKey="OrdersRange" (pageChange)="goTo($event)"></ds-pagination>
+    } @else {
+      <span class="text-gray-700">{{ countLabel() }}</span>
+    }
+  }
+</div>

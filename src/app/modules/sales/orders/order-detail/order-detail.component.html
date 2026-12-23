@@ -1,0 +1,46 @@
+<div class="d-flex flex-column gap-6 pt-3 pt-lg-0">
+  @switch (state()) {
+    @case ('loading') {
+      <div class="d-flex justify-content-center py-20">
+        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">{{ i18n.l('PleaseWait') }}</span></div>
+      </div>
+    }
+    @case ('failed') {
+      <div class="card">
+        <ds-empty-state [title]="i18n.l('ErrorLoadingData')" [alert]="true">
+          <button type="button" class="btn btn-primary ds-retry" (click)="retry()">{{ i18n.l('Retry') }}</button>
+        </ds-empty-state>
+      </div>
+    }
+    @case ('notFound') {
+      <div class="card">
+        <ds-empty-state [title]="i18n.l('OrderNotFound')">
+          <a routerLink="/app/orders" class="btn btn-primary">{{ i18n.l('BackToOrders') }}</a>
+        </ds-empty-state>
+      </div>
+    }
+    @case ('ready') {
+      @if (justPurchased()) {
+        <div class="alert d-flex flex-column gap-1 p-5 m-0 ds-purchased" role="status">
+          <strong class="ds-text-success">{{ i18n.l('PurchaseCompleted') }}</strong>
+          <span class="text-gray-900">{{ i18n.l('PurchaseCompletedHint') }}</span>
+        </div>
+      }
+      <div class="row g-6 align-items-start">
+        <section class="col-xl-8 d-flex flex-column gap-4">
+          <p class="text-gray-700 m-0">{{ order()!.createdAt | dsDate }} · {{ units(order()!.totalQuantity) }}</p>
+          <ds-order-lines [lines]="order()!.items"></ds-order-lines>
+        </section>
+
+        <aside class="col-xl-4">
+          <div class="card">
+            <div class="card-body d-flex flex-column gap-5 p-6">
+              <ds-order-summary [subtotal]="order()!.subtotal" [discountRate]="order()!.discountRate" [discount]="order()!.discount" [total]="order()!.total"></ds-order-summary>
+              <a routerLink="/app/products" class="btn btn-light-primary h-50px d-flex flex-center">{{ i18n.l('ContinueShopping') }}</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    }
+  }
+</div>
