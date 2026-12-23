@@ -1,0 +1,64 @@
+{
+  "root": true,
+  "ignorePatterns": [
+    "node_modules/**",
+    "dist/**",
+    ".angular/**",
+    "coverage/**",
+    "src/shared/service-proxies/service-proxies.ts",
+    "src/_metronic/**",
+    "src/assets/**"
+  ],
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "parser": "@typescript-eslint/parser",
+      "parserOptions": { "ecmaVersion": 2022, "sourceType": "module" },
+      "plugins": ["@typescript-eslint", "@angular-eslint"],
+      "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/recommended",
+        "plugin:@angular-eslint/recommended"
+      ],
+      "rules": {
+        "no-undef": "off",
+        "@angular-eslint/prefer-on-push-component-change-detection": "error"
+      }
+    },
+    {
+      "files": ["*.html"],
+      "parser": "@angular-eslint/template-parser",
+      "plugins": ["@angular-eslint/template"],
+      "extends": [
+        "plugin:@angular-eslint/template/recommended",
+        "plugin:@angular-eslint/template/accessibility"
+      ]
+    },
+    // Código heredado de la plantilla ABP: se exime de estas reglas. El código nuevo (app/modules, shared/design-system) las cumple.
+    {
+      "files": [
+        "src/*.ts",
+        "src/account/**",
+        "src/app/*.ts",
+        "src/app/{home,layout,roles,users}/**",
+        "src/shared/*.ts",
+        "src/shared/{auth,components,directives,helpers,pipes}/**"
+      ],
+      "rules": {
+        "no-case-declarations": "off",
+        "no-extra-boolean-cast": "off",
+        "no-var": "off",
+        "@typescript-eslint/ban-types": "off",
+        "@typescript-eslint/no-explicit-any": "off",
+        "@typescript-eslint/no-unused-vars": "off",
+        "@typescript-eslint/triple-slash-reference": "off",
+        "@angular-eslint/component-class-suffix": "off",
+        "@angular-eslint/no-output-on-prefix": "off",
+        "@angular-eslint/prefer-on-push-component-change-detection": "off",
+        "@angular-eslint/template/click-events-have-key-events": "off",
+        "@angular-eslint/template/eqeqeq": "off",
+        "@angular-eslint/template/interactive-supports-focus": "off"
+      }
+    }
+  ]
+}
