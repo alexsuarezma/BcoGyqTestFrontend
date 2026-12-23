@@ -1,0 +1,26 @@
+<div class="d-flex flex-column gap-6 pt-3 pt-lg-0">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <ds-input class="ds-search" inputId="product-search" type="search" [formControl]="searchControl"
+      [ariaLabel]="i18n.l('SearchProducts')" [placeholder]="i18n.l('SearchProductsPlaceholder')"></ds-input>
+    <button #newButton type="button" class="btn btn-primary h-45px py-0 ds-new" (click)="open()">{{ i18n.l('NewProduct') }}</button>
+  </div>
+
+  <ds-data-grid [columns]="columns" [rows]="items()" [loading]="loading()" [error]="failed()"
+    [errorTitle]="i18n.l('ErrorLoadingProducts')" [emptyTitle]="term() ? i18n.l('NoProductsMatch') : ''"
+    [page]="page()" [pageSize]="pageSize" [total]="result()?.totalCount ?? 0" summaryKey="ProductsRange"
+    (pageChange)="goTo($event)" (retry)="reload()">
+    <ng-template dsCell="category" let-product>{{ product.category.name }}</ng-template>
+    <ng-template dsCell="price" let-product>{{ product.price | dsMoney }}</ng-template>
+    <ng-template dsCell="stock" let-product><ds-badge [stock]="product.stock"></ds-badge></ng-template>
+    <ng-template dsRowActions let-product>
+      <button type="button" class="btn btn-icon btn-active-light-primary w-45px h-45px me-1 ds-edit"
+        [attr.aria-label]="i18n.l('EditItem', product.name)" (click)="open(product)">
+        <i class="ki-outline ki-pencil fs-2 text-primary" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="btn btn-icon btn-active-light-danger w-45px h-45px ds-delete"
+        [attr.aria-label]="i18n.l('DeleteItem', product.name)" (click)="remove(product)">
+        <i class="ki-outline ki-trash fs-2 ds-text-danger" aria-hidden="true"></i>
+      </button>
+    </ng-template>
+  </ds-data-grid>
+</div>

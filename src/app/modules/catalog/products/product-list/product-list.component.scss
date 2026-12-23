@@ -1,0 +1,54 @@
+.filter-search {
+  flex: 3 1 220px;
+}
+
+// En móvil sólo se ve la búsqueda; "Filtros" despliega el resto.
+.filter-extra {
+  display: none;
+
+  &--open {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+.filter-category {
+  flex: 1 1 100%;
+}
+
+.filter-price {
+  flex: 1 1 40%;
+}
+
+// La casilla y los botones miden lo mismo que los campos.
+.filter-align,
+.filter-align .btn {
+  height: 44px;
+}
+
+.skeleton-image {
+  height: 110px;
+}
+
+@media (min-width: 768px) {
+  .filter-extra,
+  .filter-extra--open {
+    display: contents;
+  }
+
+  .filter-category {
+    flex: 2 1 160px;
+  }
+
+  .filter-price {
+    flex: 0 1 100px;
+  }
+
+  // Alinea la casilla y los botones con los campos, que llevan etiqueta encima.
+  .filter-align {
+    margin-top: calc(1.075rem * 1.5 + 0.5rem);
+  }
+}

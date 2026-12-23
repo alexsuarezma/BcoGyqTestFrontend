@@ -1,0 +1,27 @@
+<form novalidate [formGroup]="form" (ngSubmit)="save()">
+  <ds-modal-header [title]="i18n.l(product ? 'EditProduct' : 'NewProduct')" titleId="product-form-title" (closed)="close()"></ds-modal-header>
+  <div class="modal-body">
+    <div class="row g-5">
+      <ds-form-field class="col-sm-6" label="Code" forId="product-code" [control]="form.controls.code">
+        <ds-input inputId="product-code" formControlName="code" [maxlength]="20"></ds-input>
+      </ds-form-field>
+      <ds-form-field class="col-sm-6" label="Category" forId="product-category" [control]="form.controls.categoryId">
+        <ds-select inputId="product-category" formControlName="categoryId" [options]="options"></ds-select>
+      </ds-form-field>
+      <ds-form-field class="col-12" label="Name" forId="product-name" [control]="form.controls.name">
+        <ds-input inputId="product-name" formControlName="name" [maxlength]="120"></ds-input>
+      </ds-form-field>
+      <ds-form-field class="col-12" label="DescriptionOptional" forId="product-description" [control]="form.controls.description">
+        <ds-input inputId="product-description" formControlName="description" [maxlength]="500"></ds-input>
+      </ds-form-field>
+      <ds-form-field class="col-sm-6" label="Price" forId="product-price" [control]="form.controls.price"
+        [messages]="{ min: 'PriceMustBePositive', decimals: 'UseUpToTwoDecimals' }">
+        <ds-input inputId="product-price" type="number" formControlName="price"></ds-input>
+      </ds-form-field>
+      <ds-form-field class="col-sm-6" label="Stock" forId="product-stock" [control]="form.controls.stock" [messages]="{ integer: 'UseWholeNumber' }">
+        <ds-input inputId="product-stock" type="number" formControlName="stock"></ds-input>
+      </ds-form-field>
+    </div>
+  </div>
+  <ds-modal-footer saveKey="SaveProduct" [saving]="saving()" (cancelled)="close()"></ds-modal-footer>
+</form>
