@@ -2,11 +2,11 @@
   "name": "shopping-cart",
   "version": "1.0.0",
   "private": true,
-  "license": "MIT",
   "scripts": {
     "lint": "eslint src --ext .ts,.html",
     "ng": "ng",
     "start": "ng serve --host 0.0.0.0 --port 4200",
+    "start:docker": "ng serve --configuration docker --host 0.0.0.0 --port 4200",
     "test": "ng test",
     "build": "ng build",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadlessCI"
@@ -34,7 +34,6 @@
     "ngx-pagination": "^6.0.3",
     "rxjs": "^7.8.1",
     "sweetalert2": "^11.12.2",
-    "ts-helpers": "^1.1.2",
     "tslib": "^2.6.3"
   },
   "devDependencies": {
